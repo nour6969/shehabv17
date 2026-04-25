@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.5), 0 0 20px rgba(34, 211, 238, 0.3);
+  }
+  .text-glow-amber {
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.5), 0 0 20px rgba(245, 158, 11, 0.3);
+  }
+  .bg-grid-artistic {
+    background-size: 40px 40px;
+    background-image: linear-gradient(#0f172a 1px, transparent 1px),
+      linear-gradient(90deg, #0f172a 1px, transparent 1px);
+  }
+}
+
+@keyframes slideGlow {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+.animate-glow-slide::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: slideGlow 3s infinite;
+}
